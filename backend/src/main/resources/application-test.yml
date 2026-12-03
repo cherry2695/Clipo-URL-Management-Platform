@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:clipo_test;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  flyway:
+    enabled: false
+
+app:
+  base-url: http://localhost:8080
+  frontend-url: http://localhost:5173
+  redis:
+    enabled: false
+  rate-limit:
+    enabled: false

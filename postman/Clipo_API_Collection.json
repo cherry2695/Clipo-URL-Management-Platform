@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "Clipo URL Shortener API v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" },
+    { "key": "linkId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alex Morgan\",\n  \"email\": \"alex@example.com\",\n  \"password\": \"StrongPass123!\",\n  \"confirmPassword\": \"StrongPass123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/v1/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alex@example.com\",\n  \"password\": \"StrongPass123!\",\n  \"rememberMe\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/v1/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Links",
+      "item": [
+        {
+          "name": "Create Link",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/v1/links",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"originalUrl\": \"https://spring.io/projects/spring-boot\",\n  \"customAlias\": \"spring-docs\",\n  \"title\": \"Spring Boot Docs\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List Links",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/v1/links?page=0&size=10"
+          }
+        },
+        {
+          "name": "Redirect Short Code",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/spring-docs"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Dashboard Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/v1/analytics/dashboard?range=30d"
+          }
+        },
+        {
+          "name": "Link Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/api/v1/analytics/links/{{linkId}}?range=30d"
+          }
+        }
+      ]
+    },
+    {
+      "name": "QR Codes",
+      "item": [
+        {
+          "name": "Generate QR Code",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/v1/qr-codes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"linkId\": 1,\n  \"foregroundColor\": \"#172033\",\n  \"backgroundColor\": \"#FFFFFF\",\n  \"size\": 320\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Campaigns & Tags",
+      "item": [
+        {
+          "name": "Create Campaign",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/v1/campaigns",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Product Launch\",\n  \"description\": \"Q4 campaign links\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Create Tag",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "url": "{{baseUrl}}/api/v1/tags",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Newsletter\",\n  \"color\": \"#635BFF\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

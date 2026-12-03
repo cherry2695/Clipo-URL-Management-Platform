@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-[#F8FAFC] text-[#172033] overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply bg-white border border-[#E5E7EB] rounded-xl shadow-card;
+  }
+
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-[#635BFF]/25 focus:border-[#635BFF];
+  }
+}
